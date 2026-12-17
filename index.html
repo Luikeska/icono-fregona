@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Tareas">
+<title>Tareas de casa</title>
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// Dirección: .../#ID_DE_LA_APP@dominio. Esa parte no se envía al servidor ni está en este repositorio.
+// Al abrirla se le añade "!", que es lo que guarda el móvil: así el icono entra directo en la app.
+var m = /^#(AKfyc[\w-]{40,120})@([a-z0-9-]+(?:\.[a-z0-9-]+)+)(!?)$/.exec(location.hash);
+var app = m && 'https://script.google.com/a/macros/' + m[2] + '/s/' + m[1] + '/exec';
+if (m && (m[3] || navigator.standalone || matchMedia('(display-mode: standalone)').matches)) location.replace(app);
+else if (m) history.replaceState(null, '', location.hash + '!');
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f2;--ink:#191919;--ink2:#5e5e5e}
+@media(prefers-color-scheme:dark){:root{--bg:#101010;--ink:#efefef;--ink2:#a6a6a6}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:400px;margin:0 auto;padding:48px 24px;text-align:center}
+img{width:112px;height:112px}h1{font-size:26px;margin:16px 0 24px}
+a{display:block;background:#1f66bd;color:#fff;text-decoration:none;font-weight:600;padding:15px;border-radius:14px;margin-bottom:28px}
+p{color:var(--ink2);margin:0 0 12px;text-align:left}b{color:var(--ink)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="icono.png" alt="">
+<h1>Tareas de casa</h1>
+<div id="si" hidden>
+<a id="abrir">Abrir la app</a>
+<p>Para tener el icono en el móvil, quédate en esta página y:</p>
+<p><b>iPhone (Safari):</b> Compartir, Añadir a pantalla de inicio.</p>
+<p><b>Android (Chrome):</b> menú ⋮, Añadir a pantalla de inicio.</p>
+</div>
+<p id="no" hidden>Falta la clave en la dirección. Abre el enlace completo que te han enviado.</p>
+</main>
+<script>
+document.getElementById(app ? 'si' : 'no').hidden = false;
+if (app) document.getElementById('abrir').href = app;
+</script>
+</body>
+</html>
